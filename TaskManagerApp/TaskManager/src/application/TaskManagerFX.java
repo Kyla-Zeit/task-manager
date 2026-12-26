@@ -78,10 +78,14 @@ public class TaskManagerFX extends Application
     }
 
     private void addTask() {
-        String description = taskDescriptionField.getText();
+        String description = taskDescriptionField.getText().trim();
         LocalDate dueDate = datePicker.getValue();
-        int hour = hourSpinner.getValue();
-        int minute = minuteSpinner.getValue();
+        Integer hour = hourSpinner.getValue();
+        Integer minute = minuteSpinner.getValue();
+
+        if (hour == null || minute == null) {
+            return;
+        }
         LocalTime dueTime = LocalTime.of(hour, minute);
 
         if (!description.isEmpty() && dueDate != null) {

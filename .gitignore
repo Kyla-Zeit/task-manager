@@ -1,0 +1,7 @@
+# Build output
+out/
+bin/
+*.class
+.classpath
+.project
+.settings/
